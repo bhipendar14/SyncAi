@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: synq
+      POSTGRES_USER: synq
+      POSTGRES_PASSWORD: synq
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U synq -d synq"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://synq:synq@db:5432/synq
+      DIRECT_DATABASE_URL: postgresql://synq:synq@db:5432/synq
+      ALDER_FEED_TOKEN: ${ALDER_FEED_TOKEN:?Set ALDER_FEED_TOKEN in .env}
+      BIRCH_FEED_TOKEN: ${BIRCH_FEED_TOKEN:?Set BIRCH_FEED_TOKEN in .env}
+      ALDER_OPS_TOKEN: ${ALDER_OPS_TOKEN:?Set ALDER_OPS_TOKEN in .env}
+      ALDER_FIN_TOKEN: ${ALDER_FIN_TOKEN:?Set ALDER_FIN_TOKEN in .env}
+      BIRCH_OPS_TOKEN: ${BIRCH_OPS_TOKEN:?Set BIRCH_OPS_TOKEN in .env}
+      BIRCH_FIN_TOKEN: ${BIRCH_FIN_TOKEN:?Set BIRCH_FIN_TOKEN in .env}
+      DATABASE_POOL_MAX_SIZE: ${DATABASE_POOL_MAX_SIZE:-10}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  postgres_data:

@@ -1,0 +1,10 @@
+{"feed":"alder","event":{"event_id":"evt-001","document_id":"terms-01","revision":1,"operation":"upsert","supplier":"Kite Bearings","visibility":"operations","excerpt":"Payment terms: net 30 days."}}
+{"feed":"alder","event":{"event_id":"evt-002","document_id":"terms-01","revision":3,"operation":"upsert","supplier":"Kite Bearings","visibility":"finance","excerpt":"Payment terms: net 45 days."}}
+{"feed":"alder","event":{"event_id":"evt-003","document_id":"terms-02","revision":1,"operation":"upsert","supplier":"Kite Bearings","visibility":"operations","excerpt":"Payment terms: net 30 days."}}
+{"feed":"alder","event":{"event_id":"evt-004","document_id":"finch-terms","revision":1,"operation":"upsert","supplier":"Finch Metals","visibility":"operations","excerpt":"Payment terms: net 60 days."}}
+{"feed":"alder","event":{"event_id":"evt-005","document_id":"finch-terms","revision":2,"operation":"withdraw"}}
+{"feed":"alder","event":{"event_id":"evt-006","document_id":"cedar-terms","revision":1,"operation":"upsert","supplier":"Cedar Components","visibility":"operations","excerpt":"Supplier confirms standard payment terms."}}
+{"feed":"alder","event":{"event_id":"evt-007","document_id":"wren-terms","revision":1,"operation":"upsert","supplier":"Wren Plastics","visibility":"finance","excerpt":"Payment terms: net 75 days."}}
+{"feed":"birch","event":{"event_id":"evt-008","document_id":"birch-kite-terms","revision":1,"operation":"upsert","supplier":"Kite Bearings","visibility":"operations","excerpt":"Payment terms: net 60 days."}}
+{"feed":"birch","event":{"event_id":"evt-009","document_id":"birch-fin-terms","revision":1,"operation":"upsert","supplier":"Birch Finch Metals","visibility":"finance","excerpt":"Payment terms: net 90 days."}}
+{"feed":"alder","event":{"event_id":"evt-010","document_id":"terms-02","revision":1,"operation":"upsert","supplier":"Kite Bearings","visibility":"operations","excerpt":"Payment terms: net 99 days."}}
